@@ -1,71 +1,82 @@
+<h1 align="center">
+  <img src="public/image/Book-Cook-Logo.svg" width="104" height="104" alt=""><br>
+  Book Cook
+</h1>
+
 <div align="center">
-  <img src="public/icons/favicon.svg" alt="Book Cook Logo" width="120" />
 
-# Book Cook
+A personal cookbook for recipes worth making twice.
 
-[![Live Site](https://img.shields.io/badge/Live-Site-success?style=flat-square&logo=vercel)](https://book-cook.vercel.app)
-[![codecov](https://codecov.io/gh/Book-Cook/book-cook/graph/badge.svg?token=Y2NREZDTLL)](https://codecov.io/gh/Book-Cook/book-cook)
-[![License](https://img.shields.io/github/license/czearing/book-cook?style=flat-square)](LICENSE)
-[![RelativeCI](https://badges.relative-ci.com/badges/MXkw9Xco7tbckJiJJWBB?branch=main&style=flat-square)](https://app.relative-ci.com/projects/MXkw9Xco7tbckJiJJWBB)
-[![Build Status](https://github.com/Book-Cook/book-cook/actions/workflows/build-test-lint.yml/badge.svg)](https://github.com/Book-Cook/book-cook/actions/workflows/build-test-lint.yml)
+**[Open Book Cook](https://book-cook.vercel.app)** &nbsp;·&nbsp; [Install](#install) &nbsp;·&nbsp; [Run locally](#run-locally)
 
 </div>
 
-## 📖 Overview
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/book-cook-dark.webp">
+  <img src="docs/book-cook.webp" alt="Six recipes in the desktop gallery, alongside a phone showing the ingredient checklist for spaghetti al pomodoro.">
+</picture>
 
-Book Cook is an AI-powered recipe management application that empowers individuals to create their own digital cookbook. With Book Cook, you can generate custom recipes tailored to your preferences, organize your recipe collection, and plan meals collaboratively.
+## In the kitchen
 
-## 🚀 Getting Started
+**Keep your version.** Choose **New Recipe**, add a photo and notes, then select **Recipe options → Save changes**. Find it later by name or a tag like `weeknight`.
 
-### Prerequisites
+**Check off ingredients.** Start a line with `[]` and a space. Tap a box or press `Space` to toggle it. Save the recipe to keep your progress.
 
-- Node.js (version 16 or higher)
-- npm or yarn
+**Plan the week.** Drag recipes onto the [meal planner](https://book-cook.vercel.app/meal-plan). Share your cookbook by email from **Settings → Sharing**.
 
-### Installation
+## Install
 
-```bash
-# Clone the repository
-git clone https://github.com/Book-Cook/book-cook.git
+Open [Book Cook](https://book-cook.vercel.app) and sign in with Google.
 
-# Navigate to the project folder
+- **iPhone or iPad** — In Safari, tap **Share → Add to Home Screen**.
+- **Android** — In Chrome, tap **⋮ → Add to Home screen → Install**.
+- **Desktop** — Choose **Install** in the Chrome or Edge address bar.
+
+## Run locally
+
+You'll need [Node.js 22.14](.nvmrc) with Corepack, MongoDB Atlas, and a Google OAuth web client.
+
+```sh
+git clone https://github.com/czearing/book-cook.git
 cd book-cook
-
-# Install dependencies
-yarn install
-
-# Start the development server
-yarn dev
+corepack yarn@4.9.2 install --immutable
 ```
 
-## Recipe checkboxes
+<details>
+<summary>Configure Google sign-in and MongoDB in <code>.env</code></summary>
 
-Type `[] `, `[ ] `, or `- [ ] ` at the start of a line to create a checkbox.
-Click the checkbox or focus it and press Space to toggle it. Checked states are
-saved as Markdown and restored when the recipe is reopened.
+Add `http://localhost:3000/api/auth/callback/google` as an authorized Google redirect URI. Create `.env` in the project root with your cluster hostname, database credentials, and OAuth client details. Generate `NEXTAUTH_SECRET` with `openssl rand -base64 32`.
 
-## Recipe options and validation
-
-Use the three-dot Recipe options button in the recipe header to save or discard
-edits, or confirm deletion. Save failures retain the edits for retry.
-Tag entry collapses when unfocused without leaving an empty row.
-
-Jest runs unit tests in `src`; Playwright runs browser tests in `tests` separately.
-Run these commands for the integrated recipe flows:
-
-```powershell
-yarn test --runInBand
-yarn test:e2e e2e recipe-tags recipe-options recipe-header-alignment recipe-gallery-alignment --workers=1
+```dotenv
+NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+MONGODB_CLUSTER=
+MONGODB_DB=book-cook
+MONGODB_USER=
+MONGODB_PASSWORD=
 ```
 
-Browser tests use intercepted API fixtures and do not require production data.
+For cover uploads, configure [Cloudflare R2](src/lib/r2.ts). Optional [recipe processing](src/server/ai/model.ts) uses `OPENAI_API_KEY` or `AI_PROVIDER=google` with `GEMINI_API_KEY`.
 
-## 📦 Bundle Analysis
+</details>
 
-To inspect the client bundle and identify large dependencies, run:
+Once `.env` is ready, run `corepack yarn@4.9.2 dev` and open [localhost:3000](http://localhost:3000).
 
-```bash
-yarn analyze
+<details>
+<summary>Development commands</summary>
+
+With Yarn 4, use `yarn lint`, `yarn test --runInBand`, and `yarn build`. Run `yarn analyze` to inspect the client bundle or `yarn storybook` to browse [components](src/stories/components) and [theme tokens](src/components/Theme/theme.module.css).
+
+Run the recipe flows with local API fixtures:
+
+```sh
+yarn playwright install chromium
+yarn test:e2e e2e recipe-tags recipe-options \
+  recipe-header-alignment recipe-gallery-alignment --workers=1
 ```
 
-This command uses `next-bundle-analyzer` and outputs a detailed report in `.next/analyze/webpack-stats.json`. Review the top modules to spot libraries that significantly impact bundle size.
+</details>
+
+[MIT License](LICENSE)

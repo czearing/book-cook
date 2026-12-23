@@ -82,21 +82,10 @@
   border-radius: 8px;
 }
 
-.logoIcon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  background: var(--brand-Primary);
-  color: #fff;
-  border-radius: 8px;
-  flex-shrink: 0;
-}
-
 .logoText {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
+  letter-spacing: -0.03em;
   color: var(--ui-TextPrimary);
   white-space: nowrap;
   font-family: var(--font-sans);

@@ -13,47 +13,52 @@ const withPWA = enablePWA
       dest: "public",
       disable: process.env.NODE_ENV === "development",
       register: true,
-      skipWaiting: true,
-      buildExcludes: [
-        /middleware-manifest\.json$/,
-        /\.map$/,
-        /react-loadable-manifest\.json$/,
-      ],
-      runtimeCaching: [
-        {
-          urlPattern: /^https:\/\/fonts\.(?:gstatic)\.com\/.*/i,
-          handler: "CacheFirst",
-          options: {
-            cacheName: "google-fonts-webfonts",
-            expiration: {
-              maxEntries: 4,
-              maxAgeSeconds: 365 * 24 * 60 * 60,
+      workboxOptions: {
+        skipWaiting: true,
+        // Next emits the CSS manifest but doesn't serve it. A single 404 aborts installation.
+        exclude: [
+          /(?:dynamic-css|middleware|react-loadable)-manifest\.json$/,
+          /\/_next\/static\/.*(?<!\.p)\.woff2/,
+          /\.map$/,
+          /^manifest.*\.js$/,
+        ],
+        ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^iconVersion$/],
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/fonts\.(?:gstatic)\.com\/.*/i,
+            handler: "CacheFirst",
+            options: {
+              cacheName: "google-fonts-webfonts",
+              expiration: {
+                maxEntries: 4,
+                maxAgeSeconds: 365 * 24 * 60 * 60,
+              },
             },
           },
-        },
-        {
-          urlPattern: /\.(?:eot|otf|ttc|ttf|woff|woff2|font.css)$/i,
-          handler: "StaleWhileRevalidate",
-          options: {
-            cacheName: "static-font-assets",
-            expiration: {
-              maxEntries: 4,
-              maxAgeSeconds: 7 * 24 * 60 * 60,
+          {
+            urlPattern: /\.(?:eot|otf|ttc|ttf|woff|woff2|font.css)$/i,
+            handler: "StaleWhileRevalidate",
+            options: {
+              cacheName: "static-font-assets",
+              expiration: {
+                maxEntries: 4,
+                maxAgeSeconds: 7 * 24 * 60 * 60,
+              },
             },
           },
-        },
-        {
-          urlPattern: /\.(?:jpg|jpeg|gif|png|svg|ico|webp)$/i,
-          handler: "StaleWhileRevalidate",
-          options: {
-            cacheName: "static-image-assets",
-            expiration: {
-              maxEntries: 64,
-              maxAgeSeconds: 24 * 60 * 60,
+          {
+            urlPattern: /\.(?:jpg|jpeg|gif|png|svg|ico|webp)$/i,
+            handler: "StaleWhileRevalidate",
+            options: {
+              cacheName: "static-image-assets",
+              expiration: {
+                maxEntries: 64,
+                maxAgeSeconds: 24 * 60 * 60,
+              },
             },
           },
-        },
-      ],
+        ],
+      },
     })
   : (config) => config;
 

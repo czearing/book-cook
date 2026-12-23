@@ -32,12 +32,9 @@ export default function App(props: AppProps): React.ReactElement {
     <>
       <Head>
         <title>Book Cook</title>
-        <meta name="title" content="Book Cook" />
-        <meta name="description" content="A site for storing recipes." />
-        <link
-          rel="icon"
-          type="image/svg+xml"
-          href="/image/Book-Cook-Logo.svg"
+        <meta
+          name="description"
+          content="Save your favorite recipes, make ingredient checklists, and plan the week's meals in your own digital cookbook."
         />
       </Head>
       <QueryClientProvider client={queryClient}>

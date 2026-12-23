@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { useEffect, useState } from "react";
-import { BookOpenIcon, SidebarSimpleIcon } from "@phosphor-icons/react";
+import { SidebarSimpleIcon } from "@phosphor-icons/react";
 import { clsx } from "clsx";
 import Link from "next/link";
 
@@ -9,6 +9,7 @@ import type { SidebarProps } from "./Sidebar.types";
 import { SidebarContext } from "./SidebarContext";
 import { SidebarItem } from "./SidebarItem";
 import { Avatar } from "../Avatar";
+import { BookCookIcon } from "../BookCookIcon";
 import { BodyText } from "../Typography";
 
 import { useMediaQuery } from "../../hooks/useMediaQuery";
@@ -111,16 +112,14 @@ export const Sidebar = ({
               onClick={handleToggle}
               aria-label="Expand sidebar"
             >
-              <span className={styles.logoIcon}>
-                <BookOpenIcon size={16} weight="fill" />
-              </span>
+              <BookCookIcon size={32} />
             </button>
           ) : (
             <Link href="/" className={styles.logoLink}>
-              <span className={styles.logoIcon}>
-                <BookOpenIcon size={16} weight="fill" />
+              <BookCookIcon size={32} />
+              <span className={styles.logoText} data-sidebar-collapsible="true">
+                Book Cook
               </span>
-              <span className={styles.logoText} data-sidebar-collapsible="true">Book Cook</span>
             </Link>
           )}
           {showToggle && !collapsed && (

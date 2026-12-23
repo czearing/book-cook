@@ -1,23 +1,30 @@
 {
   "name": "Book Cook",
   "short_name": "Book Cook",
-  "description": "Your personal recipe collection and cooking companion",
+  "description": "Save your favorite recipes, make ingredient checklists, and plan the week's meals in your own digital cookbook.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#4a5568",
+  "theme_color": "#5b35b9",
   "orientation": "any",
   "icons": [
     {
-      "src": "/icons/web-app-manifest-192x192.png",
+      "src": "/icons/web-app-manifest-192x192.png?iconVersion=2",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "/icons/web-app-manifest-512x512.png",
+      "src": "/icons/web-app-manifest-512x512.png?iconVersion=2",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "categories": ["food", "cooking", "recipes"]

@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { BookOpenIcon, ListIcon, MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react";
+import { ListIcon, MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useSession } from "next-auth/react";
 
 import styles from "./AppShell.module.css";
+import { BookCookIcon } from "../BookCookIcon";
 import { RecipeSearchFlyout } from "../RecipeSearchFlyout";
 import { AppSidebar } from "../Sidebar";
 
@@ -87,9 +88,7 @@ export const AppShell = ({ children }: AppShellProps) => {
           {drawerOpen ? <XIcon size={20} /> : <ListIcon size={20} />}
         </button>
         <Link href="/recipes" className={styles.mobileLogo}>
-          <span className={styles.mobileLogoIcon}>
-            <BookOpenIcon size={14} weight="fill" />
-          </span>
+          <BookCookIcon size={28} />
           <span className={styles.mobileLogoText}>Book Cook</span>
         </Link>
         <button

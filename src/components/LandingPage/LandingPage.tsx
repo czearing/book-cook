@@ -3,8 +3,9 @@ import { signIn } from "next-auth/react";
 
 import styles from "./LandingPage.module.css";
 import { GoogleSignInButton } from "../Auth/GoogleSignInButton";
+import { BookCookIcon } from "../BookCookIcon";
 
-const LandingPage = () => {
+const LandingPage = (): React.ReactElement => {
   const handleGoogle = () => {
     void signIn("google");
   };
@@ -12,13 +13,10 @@ const LandingPage = () => {
   return (
     <div className={styles.page}>
       <div className={styles.card}>
+        <BookCookIcon size={76} />
         <h1 className={styles.title}>Book Cook</h1>
-        <p className={styles.subtitle}>
-          Sign in to access your recipe gallery and editor.
-        </p>
-        <div className={styles.actions}>
-          <GoogleSignInButton onClick={handleGoogle} />
-        </div>
+        <p className={styles.subtitle}>Your favorite recipes in one place.</p>
+        <GoogleSignInButton className={styles.signIn} onClick={handleGoogle} />
       </div>
     </div>
   );

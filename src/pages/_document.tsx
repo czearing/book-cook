@@ -10,15 +10,29 @@ export default function Document() {
         <meta name="apple-mobile-web-app-title" content="Book Cook" />
         <meta name="format-detection" content="telephone=no" />
         <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="theme-color" content="#e1d7ff" />
-        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+        <meta name="theme-color" content="#5b35b9" />
         <link rel="manifest" href="/manifest.webmanifest" />
-        <link rel="shortcut icon" href="/icons/favicon.ico" />
+        <link
+          rel="apple-touch-icon"
+          sizes="180x180"
+          href="/icons/apple-touch-icon.png?iconVersion=2"
+        />
+        <link
+          rel="icon"
+          sizes="16x16 32x32 48x48"
+          href="/icons/favicon.ico?iconVersion=2"
+        />
         <link
           rel="icon"
           type="image/png"
           sizes="96x96"
-          href="/icons/favicon-96x96.png"
+          href="/icons/favicon-96x96.png?iconVersion=2"
+        />
+        <link
+          rel="icon"
+          type="image/svg+xml"
+          sizes="any"
+          href="/icons/favicon.svg"
         />
       </Head>
       <body>
